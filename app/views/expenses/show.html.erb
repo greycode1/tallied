@@ -1,0 +1,21 @@
+<% content_for :page_title, "Expense" %>
+<div class="max-w-2xl">
+  <span class="px-2 py-0.5 rounded-full text-xs <%= status_badge_class(@expense.status) %>"><%= @expense.status %></span>
+  <h2 class="text-2xl font-bold mt-2"><%= @expense.description %></h2>
+  <p class="text-3xl font-bold text-slate-900 mt-2"><%= format_money(@expense.amount_cents) %></p>
+  <dl class="mt-6 grid grid-cols-2 gap-4 text-sm">
+    <div><dt class="text-slate-500">Date</dt><dd class="font-medium"><%= @expense.expense_date %></dd></div>
+    <div><dt class="text-slate-500">Category</dt><dd class="font-medium"><%= @expense.category.name %></dd></div>
+    <div><dt class="text-slate-500">Account</dt><dd class="font-medium"><%= @expense.account.name %></dd></div>
+    <div><dt class="text-slate-500">Vendor</dt><dd class="font-medium"><%= @expense.contact&.name || "—" %></dd></div>
+  </dl>
+  <div class="mt-6 flex gap-3">
+    <% if policy(@expense).approve? %>
+      <%= button_to "Approve", approve_expense_path(@expense), method: :post, class: "bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium" %>
+    <% end %>
+    <% if policy(@expense).mark_paid? %>
+      <%= button_to "Mark paid", mark_paid_expense_path(@expense), method: :post, class: "bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium" %>
+    <% end %>
+    <%= link_to "Edit", edit_expense_path(@expense), class: "text-indigo-600 hover:underline text-sm py-2" %>
+  </div>
+</div>

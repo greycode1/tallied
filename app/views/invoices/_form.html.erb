@@ -1,0 +1,55 @@
+<%= form_with model: invoice, class: "space-y-6 max-w-3xl" do |f| %>
+  <%= render "shared/error_messages", model: invoice %>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <div>
+      <%= f.label :contact_id, "Customer", class: "block text-sm font-medium mb-1" %>
+      <%= f.collection_select :contact_id, @customers, :id, :name, {}, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :status, class: "block text-sm font-medium mb-1" %>
+      <%= f.select :status, Invoice.statuses.keys, {}, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :issue_date, class: "block text-sm font-medium mb-1" %>
+      <%= f.date_field :issue_date, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :due_on, class: "block text-sm font-medium mb-1" %>
+      <%= f.date_field :due_on, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :tax_rate, "Tax rate (%)", class: "block text-sm font-medium mb-1" %>
+      <%= f.number_field :tax_rate, step: 0.01, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="font-semibold mb-3">Line items</h3>
+    <div id="line-items" class="space-y-3">
+      <%= f.fields_for :line_items do |line| %>
+        <div class="grid md:grid-cols-3 gap-3 items-end">
+          <div class="md:col-span-1">
+            <%= line.label :description, class: "block text-sm font-medium mb-1" %>
+            <%= line.text_field :description, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+          </div>
+          <div>
+            <%= line.label :quantity, class: "block text-sm font-medium mb-1" %>
+            <%= line.number_field :quantity, step: 0.01, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+          </div>
+          <div>
+            <%= line.label :unit_price, "Unit price", class: "block text-sm font-medium mb-1" %>
+            <%= line.number_field :unit_price, step: 0.01, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :notes, class: "block text-sm font-medium mb-1" %>
+    <%= f.text_area :notes, rows: 3, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+  </div>
+
+  <%= f.submit class: "bg-indigo-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 cursor-pointer" %>
+<% end %>

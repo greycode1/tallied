@@ -1,0 +1,63 @@
+<% content_for :page_title, "Dashboard" %>
+
+<div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <p class="text-sm text-slate-500">Cash on hand</p>
+    <p class="text-2xl font-bold text-slate-900 mt-1"><%= format_money(@cash_on_hand) %></p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <p class="text-sm text-slate-500">Outstanding invoices</p>
+    <p class="text-2xl font-bold text-amber-600 mt-1"><%= format_money(@outstanding_invoices) %></p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <p class="text-sm text-slate-500">Pending expenses</p>
+    <p class="text-2xl font-bold text-slate-900 mt-1"><%= format_money(@pending_expenses) %></p>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 p-6">
+    <p class="text-sm text-slate-500">Net this month</p>
+    <p class="text-2xl font-bold mt-1 <%= (@income_this_month - @expenses_this_month) >= 0 ? 'text-emerald-600' : 'text-red-600' %>">
+      <%= format_money(@income_this_month - @expenses_this_month) %>
+    </p>
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-8">
+  <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+      <h2 class="font-semibold">Recent transactions</h2>
+      <%= link_to "View all", transactions_path, class: "text-sm text-indigo-600 hover:underline" %>
+    </div>
+    <table class="w-full text-sm">
+      <tbody>
+        <% @recent_transactions.each do |txn| %>
+          <tr class="border-t border-slate-50">
+            <td class="px-6 py-3"><%= txn.occurred_on.strftime("%b %d") %></td>
+            <td class="px-6 py-3"><%= txn.description %></td>
+            <td class="px-6 py-3 text-right font-medium <%= txn.income? ? 'text-emerald-600' : 'text-slate-900' %>">
+              <%= txn.income? ? "+" : "-" %><%= format_money(txn.amount_cents) %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+      <h2 class="font-semibold">Recent invoices</h2>
+      <%= link_to "View all", invoices_path, class: "text-sm text-indigo-600 hover:underline" %>
+    </div>
+    <table class="w-full text-sm">
+      <tbody>
+        <% @recent_invoices.each do |invoice| %>
+          <tr class="border-t border-slate-50">
+            <td class="px-6 py-3"><%= link_to invoice.number, invoice, class: "text-indigo-600 hover:underline" %></td>
+            <td class="px-6 py-3"><%= invoice.contact.name %></td>
+            <td class="px-6 py-3 text-right font-medium"><%= format_money(invoice.total_cents) %></td>
+            <td class="px-6 py-3"><span class="px-2 py-0.5 rounded-full text-xs <%= status_badge_class(invoice.status) %>"><%= invoice.status %></span></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+</div>

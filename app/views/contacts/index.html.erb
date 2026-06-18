@@ -1,0 +1,31 @@
+<% content_for :page_title, "Contacts" %>
+<div class="flex justify-between items-center mb-6">
+  <h2 class="text-xl font-semibold">Contacts</h2>
+  <div class="flex gap-2">
+    <%= link_to "New customer", new_contact_path(type: :customer), class: "bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium" %>
+    <%= link_to "New vendor", new_contact_path(type: :vendor), class: "border border-slate-300 px-4 py-2 rounded-lg text-sm font-medium" %>
+  </div>
+</div>
+
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr>
+        <th class="px-6 py-3">Name</th>
+        <th class="px-6 py-3">Type</th>
+        <th class="px-6 py-3">Email</th>
+        <th class="px-6 py-3"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @contacts.each do |contact| %>
+        <tr class="border-t border-slate-100">
+          <td class="px-6 py-3 font-medium"><%= link_to contact.name, contact, class: "text-indigo-600 hover:underline" %></td>
+          <td class="px-6 py-3 capitalize"><%= contact.contact_type %></td>
+          <td class="px-6 py-3"><%= contact.email || "—" %></td>
+          <td class="px-6 py-3 text-right"><%= link_to "Edit", edit_contact_path(contact), class: "text-slate-500 hover:underline" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,11 @@
+<% object = local_assigns[:model] || local_assigns[:object] %>
+<% if object&.errors&.any? %>
+  <div id="error_explanation" class="rounded-lg bg-red-50 text-red-800 px-4 py-3 text-sm border border-red-200" role="alert">
+    <p class="font-medium mb-1"><%= pluralize(object.errors.count, "error") %> prevented this from being saved:</p>
+    <ul class="list-disc list-inside">
+      <% object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

@@ -1,0 +1,41 @@
+<div class="w-full max-w-md">
+  <div class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm">
+  <div class="text-center mb-6">
+    <h1 class="text-2xl font-bold text-slate-900">Get started with Tallied</h1>
+    <p class="text-slate-500 text-sm mt-1">Create your organization and start managing finances</p>
+  </div>
+
+  <%= form_for(resource, as: :user, url: registration_path(:user), html: { class: "space-y-4" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div>
+      <%= f.label :name, "Your name", class: devise_label_class %>
+      <%= f.text_field :name, autocomplete: "name", class: devise_input_class %>
+    </div>
+    <div>
+      <%= label_tag "user_organization_name", "Business name", class: devise_label_class %>
+      <%= text_field_tag "user[organization_name]", params.dig(:user, :organization_name), class: devise_input_class, placeholder: "Acme Consulting" %>
+    </div>
+    <div>
+      <%= f.label :email, class: devise_label_class %>
+      <%= f.email_field :email, autocomplete: "email", class: devise_input_class %>
+    </div>
+    <div>
+      <%= f.label :password, class: devise_label_class %>
+      <% if @minimum_password_length %>
+        <p class="text-xs text-slate-400 mb-1"><%= @minimum_password_length %> characters minimum</p>
+      <% end %>
+      <%= f.password_field :password, autocomplete: "new-password", class: devise_input_class %>
+    </div>
+    <div>
+      <%= f.label :password_confirmation, class: devise_label_class %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: devise_input_class %>
+    </div>
+    <%= f.submit "Create account", class: devise_submit_class %>
+  <% end %>
+
+  <div class="mt-6 pt-6 border-t border-slate-100 text-center text-sm">
+    <%= link_to "Already have an account? Log in", new_user_session_path, class: devise_link_class %>
+  </div>
+  </div>
+</div>

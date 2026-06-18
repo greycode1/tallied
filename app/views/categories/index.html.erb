@@ -1,0 +1,23 @@
+<% content_for :page_title, "Categories" %>
+<%= render "shared/page_header", title: "Categories", action_path: new_category_path, action_label: "New category" %>
+
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden max-w-xl">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr>
+        <th class="px-6 py-3">Name</th>
+        <th class="px-6 py-3">Type</th>
+        <th class="px-6 py-3"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @categories.each do |category| %>
+        <tr class="border-t border-slate-100">
+          <td class="px-6 py-3 font-medium"><%= category.name %></td>
+          <td class="px-6 py-3 capitalize"><%= category.category_type %></td>
+          <td class="px-6 py-3 text-right"><%= link_to "Edit", edit_category_path(category), class: "text-slate-500 hover:underline" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

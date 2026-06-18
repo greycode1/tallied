@@ -1,0 +1,49 @@
+<% content_for :page_title, @invoice.number %>
+<div class="flex justify-between items-start mb-6">
+  <div>
+    <span class="px-2 py-0.5 rounded-full text-xs <%= status_badge_class(@invoice.status) %>"><%= @invoice.status %></span>
+    <h2 class="text-2xl font-bold mt-2"><%= @invoice.number %></h2>
+    <p class="text-slate-500"><%= @invoice.contact.name %> · Due <%= @invoice.due_on.strftime("%b %d, %Y") %></p>
+  </div>
+  <div class="space-x-3 text-sm">
+    <%= link_to "Edit", edit_invoice_path(@invoice), class: "text-indigo-600 hover:underline" %>
+  </div>
+</div>
+
+<div class="bg-white rounded-xl border border-slate-200 p-6 mb-6 max-w-2xl">
+  <table class="w-full text-sm mb-4">
+    <thead>
+      <tr class="text-left text-slate-500">
+        <th class="pb-2">Description</th>
+        <th class="pb-2 text-right">Qty</th>
+        <th class="pb-2 text-right">Price</th>
+        <th class="pb-2 text-right">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @invoice.line_items.each do |item| %>
+        <tr class="border-t border-slate-100">
+          <td class="py-2"><%= item.description %></td>
+          <td class="py-2 text-right"><%= item.quantity %></td>
+          <td class="py-2 text-right"><%= format_money(item.unit_price_cents) %></td>
+          <td class="py-2 text-right"><%= format_money(item.total_cents) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="border-t border-slate-100 pt-4 space-y-1 text-sm text-right">
+    <p>Subtotal: <strong><%= format_money(@invoice.subtotal_cents) %></strong></p>
+    <p>Tax: <strong><%= format_money(@invoice.tax_cents) %></strong></p>
+    <p class="text-lg">Total: <strong><%= format_money(@invoice.total_cents) %></strong></p>
+  </div>
+</div>
+
+<% if policy(@invoice).mark_paid? %>
+  <%= form_with url: mark_paid_invoice_path(@invoice), method: :post, class: "flex items-end gap-3 max-w-md" do %>
+    <div class="flex-1">
+      <label class="block text-sm font-medium mb-1">Deposit to account</label>
+      <%= select_tag :account_id, options_from_collection_for_select(current_organization.accounts.active_accounts.ordered, :id, :name), class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+    </div>
+    <%= submit_tag "Mark as paid", class: "bg-emerald-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-emerald-700 cursor-pointer" %>
+  <% end %>
+<% end %>

@@ -1,0 +1,27 @@
+<% content_for :page_title, "Invoices" %>
+<%= render "shared/page_header", title: "Invoices", action_path: new_invoice_path, action_label: "New invoice" %>
+
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr>
+        <th class="px-6 py-3">Number</th>
+        <th class="px-6 py-3">Customer</th>
+        <th class="px-6 py-3">Due</th>
+        <th class="px-6 py-3 text-right">Total</th>
+        <th class="px-6 py-3">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @invoices.each do |invoice| %>
+        <tr class="border-t border-slate-100">
+          <td class="px-6 py-3"><%= link_to invoice.number, invoice, class: "text-indigo-600 hover:underline font-medium" %></td>
+          <td class="px-6 py-3"><%= invoice.contact.name %></td>
+          <td class="px-6 py-3"><%= invoice.due_on.strftime("%b %d, %Y") %></td>
+          <td class="px-6 py-3 text-right font-medium"><%= format_money(invoice.total_cents) %></td>
+          <td class="px-6 py-3"><span class="px-2 py-0.5 rounded-full text-xs <%= status_badge_class(invoice.status) %>"><%= invoice.status %></span></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

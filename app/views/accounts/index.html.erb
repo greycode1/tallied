@@ -1,0 +1,25 @@
+<% content_for :page_title, "Accounts" %>
+<%= render "shared/page_header", title: "Accounts", action_path: new_account_path, action_label: "New account" %>
+
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr>
+        <th class="px-6 py-3 font-medium">Name</th>
+        <th class="px-6 py-3 font-medium">Type</th>
+        <th class="px-6 py-3 font-medium text-right">Balance</th>
+        <th class="px-6 py-3"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @accounts.each do |account| %>
+        <tr class="border-t border-slate-100">
+          <td class="px-6 py-3 font-medium"><%= link_to account.name, account, class: "text-indigo-600 hover:underline" %></td>
+          <td class="px-6 py-3 capitalize"><%= account.account_type.humanize %></td>
+          <td class="px-6 py-3 text-right font-medium"><%= format_money(account.balance_cents) %></td>
+          <td class="px-6 py-3 text-right"><%= link_to "Edit", edit_account_path(account), class: "text-slate-500 hover:underline" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

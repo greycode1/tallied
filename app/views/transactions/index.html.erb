@@ -1,0 +1,27 @@
+<% content_for :page_title, "Transactions" %>
+<%= render "shared/page_header", title: "Transactions", action_path: new_transaction_path, action_label: "Record transaction" %>
+
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr>
+        <th class="px-6 py-3">Date</th>
+        <th class="px-6 py-3">Description</th>
+        <th class="px-6 py-3">Account</th>
+        <th class="px-6 py-3">Category</th>
+        <th class="px-6 py-3 text-right">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @transactions.each do |txn| %>
+        <tr class="border-t border-slate-100">
+          <td class="px-6 py-3"><%= txn.occurred_on.strftime("%b %d, %Y") %></td>
+          <td class="px-6 py-3"><%= txn.description %></td>
+          <td class="px-6 py-3"><%= txn.account.name %></td>
+          <td class="px-6 py-3"><%= txn.category&.name || "—" %></td>
+          <td class="px-6 py-3 text-right font-medium"><%= format_money(txn.amount_cents) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

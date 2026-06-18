@@ -1,0 +1,23 @@
+<% content_for :page_title, @account.name %>
+<div class="flex justify-between items-start mb-6">
+  <div>
+    <p class="text-sm text-slate-500 capitalize"><%= @account.account_type.humanize %></p>
+    <h2 class="text-2xl font-bold"><%= format_money(@account.balance_cents) %></h2>
+  </div>
+  <%= link_to "Edit", edit_account_path(@account), class: "text-indigo-600 hover:underline text-sm" %>
+</div>
+
+<h3 class="font-semibold mb-3">Recent transactions</h3>
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <tbody>
+      <% @transactions.each do |txn| %>
+        <tr class="border-t border-slate-100">
+          <td class="px-6 py-3"><%= txn.occurred_on %></td>
+          <td class="px-6 py-3"><%= txn.description %></td>
+          <td class="px-6 py-3 text-right"><%= format_money(txn.amount_cents) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

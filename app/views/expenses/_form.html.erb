@@ -1,0 +1,32 @@
+<%= form_with model: expense, class: "space-y-4 max-w-lg" do |f| %>
+  <%= render "shared/error_messages", model: expense %>
+  <div>
+    <%= f.label :description, class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :description, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :amount, "Amount (USD)", class: "block text-sm font-medium mb-1" %>
+    <%= f.number_field :amount, step: 0.01, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :expense_date, class: "block text-sm font-medium mb-1" %>
+    <%= f.date_field :expense_date, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :category_id, class: "block text-sm font-medium mb-1" %>
+    <%= f.collection_select :category_id, @categories, :id, :name, {}, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :account_id, "Payment account", class: "block text-sm font-medium mb-1" %>
+    <%= f.collection_select :account_id, @accounts, :id, :name, {}, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :contact_id, "Vendor (optional)", class: "block text-sm font-medium mb-1" %>
+    <%= f.collection_select :contact_id, @vendors, :id, :name, { include_blank: true }, class: "w-full border border-slate-300 rounded-lg px-3 py-2" %>
+  </div>
+  <div>
+    <%= f.label :receipt, class: "block text-sm font-medium mb-1" %>
+    <%= f.file_field :receipt, class: "w-full text-sm" %>
+  </div>
+  <%= f.submit class: "bg-indigo-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 cursor-pointer" %>
+<% end %>

@@ -1,0 +1,16 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "43f6329141d2e99ba25804d381aed36375d5cf3bb6000b51a952af92569e004d",
+      "note": "account_id and category_id are required to record transactions; records are org-scoped"
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "94692ba49cd8509b21ee9a8fc4ae2a043355928a4e7e227d854ee426ad68ebce",
+      "note": "account_id and category_id are required to record expenses; records are org-scoped"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<div class="flex items-center justify-between mb-6">
+  <h2 class="text-xl font-semibold text-slate-900"><%= title %></h2>
+  <% if local_assigns[:action_path] %>
+    <%= link_to action_label, action_path, class: "bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700" %>
+  <% end %>
+</div>

@@ -1,0 +1,8 @@
+<% content_for :page_title, @contact.name %>
+<h2 class="text-2xl font-bold"><%= @contact.name %></h2>
+<p class="text-slate-500 capitalize"><%= @contact.contact_type %></p>
+<dl class="mt-6 space-y-2 text-sm">
+  <div><dt class="text-slate-500 inline">Email:</dt> <dd class="inline font-medium"><%= @contact.email || "—" %></dd></div>
+  <div><dt class="text-slate-500 inline">Phone:</dt> <dd class="inline font-medium"><%= @contact.phone || "—" %></dd></div>
+</dl>
+<%= link_to "Edit", edit_contact_path(@contact), class: "inline-block mt-6 text-indigo-600 hover:underline text-sm" %>
